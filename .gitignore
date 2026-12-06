@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Source data and derived local datasets
+data/
+
+# Local experiment tracking and model outputs
+mlruns/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
+models/
+artifacts/
+
+# Local secrets and environment configuration
+.env
+.env.*
+!.env.example
+
+# Editor and OS files
+.vscode/
+.DS_Store

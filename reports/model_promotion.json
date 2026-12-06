@@ -1,0 +1,39 @@
+{
+  "status": "promoted",
+  "candidate": "LightGBM quantile",
+  "baseline_model": "Ridge",
+  "criteria": {
+    "p50_wape_beats_best_baseline": true,
+    "p50_rmsle_beats_best_baseline": true,
+    "p90_inventory_cost_beats_best_baseline_policy": true
+  },
+  "candidate_metrics": {
+    "p50_wape": 0.1800010549867769,
+    "p50_rmsle": 0.42296708396347626,
+    "p90_inventory_cost_total": 18124044.61161208
+  },
+  "baseline_metrics": {
+    "wape": 0.21951352908099733,
+    "rmsle": 0.4660844613156014,
+    "inventory_cost_total": 34495247.82979544
+  },
+  "target_transform": "identity",
+  "stockout_cost": 9.0,
+  "overstock_cost": 1.0,
+  "inventory_decision_quantile": 0.9,
+  "final_model": {
+    "models_path": "models/latest.joblib",
+    "test_forecasts_path": "reports/test_forecasts.csv",
+    "test_forecast_rows": 28512,
+    "training_end_date": "2017-08-15",
+    "test_start_date": "2017-08-16",
+    "test_end_date": "2017-08-31",
+    "final_quantile_crossing_rows": 154,
+    "final_monotonic_adjusted_rows": 154
+  },
+  "registry": {
+    "model_name": "favorita-demand-quantiles",
+    "version": "1",
+    "alias": "champion"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "model_training_end_date": "2017-08-15",
+  "explained_target_dates": [
+    "2017-08-16",
+    "2017-08-31"
+  ],
+  "sample_rows": 1000,
+  "method": "mean absolute TreeSHAP; P50 model; real known test-horizon features",
+  "top_features": [
+    {
+      "feature": "rolling_mean_7",
+      "mean_absolute_shap": 388.7567410679903
+    },
+    {
+      "feature": "rolling_mean_56",
+      "mean_absolute_shap": 91.30974654084498
+    },
+    {
+      "feature": "origin_sales",
+      "mean_absolute_shap": 68.4660110963015
+    },
+    {
+      "feature": "day_of_week",
+      "mean_absolute_shap": 41.271762164887626
+    },
+    {
+      "feature": "rolling_mean_28",
+      "mean_absolute_shap": 41.22294285003232
+    },
+    {
+      "feature": "onpromotion",
+      "mean_absolute_shap": 16.33261145968658
+    },
+    {
+      "feature": "family",
+      "mean_absolute_shap": 13.869198603759349
+    },
+    {
+      "feature": "store_nbr",
+      "mean_absolute_shap": 12.045660330498777
+    },
+    {
+      "feature": "is_weekend",
+      "mean_absolute_shap": 7.781780333371325
+    },
+    {
+      "feature": "day_of_month",
+      "mean_absolute_shap": 5.839127076846321
+    }
+  ],
+  "importance_path": "reports/shap_feature_importance.csv",
+  "chart_path": "reports/shap_feature_importance.png"
+}

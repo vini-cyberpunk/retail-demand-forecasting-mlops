@@ -1,0 +1,411 @@
+{
+  "data_validation": {
+    "status": "passed",
+    "source_directory": "data/raw",
+    "tables": {
+      "train": {
+        "rows": 3000888,
+        "start_date": "2013-01-01",
+        "end_date": "2017-08-15",
+        "dates": 1684,
+        "stores": 54,
+        "families": 33,
+        "missing_calendar_dates": [
+          "2013-12-25",
+          "2014-12-25",
+          "2015-12-25",
+          "2016-12-25"
+        ]
+      },
+      "test": {
+        "start_date": "2017-08-16",
+        "end_date": "2017-08-31",
+        "dates": 16,
+        "rows": 28512
+      }
+    },
+    "checks": [
+      {
+        "check": "train.csv required columns",
+        "passed": true,
+        "detail": "all required columns present"
+      },
+      {
+        "check": "train.csv non-empty",
+        "passed": true,
+        "detail": "3,000,888 rows"
+      },
+      {
+        "check": "test.csv required columns",
+        "passed": true,
+        "detail": "all required columns present"
+      },
+      {
+        "check": "test.csv non-empty",
+        "passed": true,
+        "detail": "28,512 rows"
+      },
+      {
+        "check": "stores.csv required columns",
+        "passed": true,
+        "detail": "all required columns present"
+      },
+      {
+        "check": "stores.csv non-empty",
+        "passed": true,
+        "detail": "54 rows"
+      },
+      {
+        "check": "oil.csv required columns",
+        "passed": true,
+        "detail": "all required columns present"
+      },
+      {
+        "check": "oil.csv non-empty",
+        "passed": true,
+        "detail": "1,218 rows"
+      },
+      {
+        "check": "holidays_events.csv required columns",
+        "passed": true,
+        "detail": "all required columns present"
+      },
+      {
+        "check": "holidays_events.csv non-empty",
+        "passed": true,
+        "detail": "350 rows"
+      },
+      {
+        "check": "transactions.csv required columns",
+        "passed": true,
+        "detail": "all required columns present"
+      },
+      {
+        "check": "transactions.csv non-empty",
+        "passed": true,
+        "detail": "83,488 rows"
+      },
+      {
+        "check": "train critical fields non-null",
+        "passed": true,
+        "detail": "0 rows with a null critical field"
+      },
+      {
+        "check": "train series-date key unique",
+        "passed": true,
+        "detail": "0 duplicate keys"
+      },
+      {
+        "check": "train covers 54 stores and 33 families",
+        "passed": true,
+        "detail": "54 stores, 33 families"
+      },
+      {
+        "check": "train sales are non-negative",
+        "passed": true,
+        "detail": "0 negative sales rows"
+      },
+      {
+        "check": "training panel is complete for observed dates",
+        "passed": true,
+        "detail": "3,000,888 rows for 3,000,888 expected series-date pairs"
+      },
+      {
+        "check": "calendar gaps are recorded national holidays",
+        "passed": true,
+        "detail": "4 missing dates; unmatched dates: []"
+      },
+      {
+        "check": "test critical fields non-null",
+        "passed": true,
+        "detail": "0 rows with a null critical field"
+      },
+      {
+        "check": "test series-date key and ID unique",
+        "passed": true,
+        "detail": "0 duplicate keys, 0 duplicate IDs"
+      },
+      {
+        "check": "test horizon is 16 days",
+        "passed": true,
+        "detail": "16 distinct dates"
+      },
+      {
+        "check": "test panel covers all training series",
+        "passed": true,
+        "detail": "1782 series, 28,512 rows over 16 dates"
+      },
+      {
+        "check": "test starts the day after training",
+        "passed": true,
+        "detail": "train ends 2017-08-15, test starts 2017-08-16"
+      }
+    ]
+  },
+  "train": {
+    "rows": 3000888,
+    "series": 1782,
+    "dates": 1684,
+    "start_date": "2013-01-01",
+    "end_date": "2017-08-15",
+    "zero_sales_share": 0.3129506999261552,
+    "negative_sales_share": 0.0,
+    "promoted_row_share": 0.20371603338745065,
+    "mean_sales": 357.77574911261985,
+    "total_sales": 1073644952.2030716,
+    "missing_calendar_days": 4,
+    "missing_calendar_dates": [
+      "2013-12-25",
+      "2014-12-25",
+      "2015-12-25",
+      "2016-12-25"
+    ],
+    "missing_dates_have_holiday_records": true,
+    "missing_date_holidays": [
+      {
+        "date": "2013-12-25",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "type": "Holiday",
+        "description": "Navidad"
+      },
+      {
+        "date": "2014-12-25",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "type": "Holiday",
+        "description": "Navidad"
+      },
+      {
+        "date": "2015-12-25",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "type": "Holiday",
+        "description": "Navidad"
+      },
+      {
+        "date": "2016-12-25",
+        "locale": "National",
+        "locale_name": "Ecuador",
+        "type": "Holiday",
+        "description": "Navidad"
+      }
+    ]
+  },
+  "promotion_comparison": [
+    {
+      "promoted": false,
+      "observations": 2389559,
+      "mean_sales": 158.2466813936433,
+      "zero_sales_share": 0.3930068267826825,
+      "total_sales": 378139781.74431294
+    },
+    {
+      "promoted": true,
+      "observations": 611329,
+      "mean_sales": 1137.6937303133902,
+      "zero_sales_share": 2.7808266907017333e-05,
+      "total_sales": 695505170.4587545
+    }
+  ],
+  "earthquake_window_observed_sales": [
+    {
+      "period": "28_days_after",
+      "days": 28,
+      "total_sales": 24658924.899031095,
+      "mean_daily_sales": 880675.8892511105
+    },
+    {
+      "period": "28_days_before",
+      "days": 28,
+      "total_sales": 21314418.148899004,
+      "mean_daily_sales": 761229.2196035358
+    }
+  ],
+  "stores": {
+    "store_count": 54,
+    "types": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "clusters": 17,
+    "type_cluster_counts": [
+      {
+        "type": "A",
+        "cluster": 5,
+        "stores": 1
+      },
+      {
+        "type": "A",
+        "cluster": 11,
+        "stores": 3
+      },
+      {
+        "type": "A",
+        "cluster": 14,
+        "stores": 4
+      },
+      {
+        "type": "A",
+        "cluster": 17,
+        "stores": 1
+      },
+      {
+        "type": "B",
+        "cluster": 6,
+        "stores": 6
+      },
+      {
+        "type": "B",
+        "cluster": 10,
+        "stores": 1
+      },
+      {
+        "type": "B",
+        "cluster": 16,
+        "stores": 1
+      },
+      {
+        "type": "C",
+        "cluster": 3,
+        "stores": 7
+      },
+      {
+        "type": "C",
+        "cluster": 7,
+        "stores": 2
+      },
+      {
+        "type": "C",
+        "cluster": 12,
+        "stores": 1
+      },
+      {
+        "type": "C",
+        "cluster": 15,
+        "stores": 5
+      },
+      {
+        "type": "D",
+        "cluster": 1,
+        "stores": 3
+      },
+      {
+        "type": "D",
+        "cluster": 2,
+        "stores": 2
+      },
+      {
+        "type": "D",
+        "cluster": 4,
+        "stores": 3
+      },
+      {
+        "type": "D",
+        "cluster": 8,
+        "stores": 3
+      },
+      {
+        "type": "D",
+        "cluster": 9,
+        "stores": 2
+      },
+      {
+        "type": "D",
+        "cluster": 10,
+        "stores": 1
+      },
+      {
+        "type": "D",
+        "cluster": 13,
+        "stores": 4
+      },
+      {
+        "type": "E",
+        "cluster": 10,
+        "stores": 4
+      }
+    ]
+  },
+  "holidays": [
+    {
+      "locale": "Local",
+      "type": "Additional",
+      "records": 11,
+      "transferred_records": 0
+    },
+    {
+      "locale": "Local",
+      "type": "Holiday",
+      "records": 137,
+      "transferred_records": 4
+    },
+    {
+      "locale": "Local",
+      "type": "Transfer",
+      "records": 4,
+      "transferred_records": 0
+    },
+    {
+      "locale": "National",
+      "type": "Additional",
+      "records": 40,
+      "transferred_records": 0
+    },
+    {
+      "locale": "National",
+      "type": "Bridge",
+      "records": 5,
+      "transferred_records": 0
+    },
+    {
+      "locale": "National",
+      "type": "Event",
+      "records": 56,
+      "transferred_records": 0
+    },
+    {
+      "locale": "National",
+      "type": "Holiday",
+      "records": 60,
+      "transferred_records": 8
+    },
+    {
+      "locale": "National",
+      "type": "Transfer",
+      "records": 8,
+      "transferred_records": 0
+    },
+    {
+      "locale": "National",
+      "type": "Work Day",
+      "records": 5,
+      "transferred_records": 0
+    },
+    {
+      "locale": "Regional",
+      "type": "Holiday",
+      "records": 24,
+      "transferred_records": 0
+    }
+  ],
+  "oil": {
+    "rows": 1218,
+    "start_date": "2013-01-01",
+    "end_date": "2017-08-31",
+    "missing_prices": 43,
+    "mean_price": 67.71436595744689
+  },
+  "transactions": {
+    "rows": 83488,
+    "stores": 54,
+    "start_date": "2013-01-01",
+    "end_date": "2017-08-15",
+    "mean_transactions": 1694.6021583940208
+  },
+  "family_profile_path": "family_profile.csv",
+  "daily_profile_path": "daily_profile.csv"
+}
