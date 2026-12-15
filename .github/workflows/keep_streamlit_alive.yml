@@ -1,0 +1,95 @@
+name: Keep Streamlit Alive
+
+on:
+  schedule:
+    - cron: "0 */8 * * *"
+  workflow_dispatch:
+
+jobs:
+  wake-app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Playwright and Chromium
+        run: pip install playwright && playwright install chromium
+
+      - name: Wake Streamlit app
+        env:
+          APP_URL: https://retail-demand-forecasting-mlops-ec9yxilo25z9uzds9duwgl.streamlit.app
+        run: |
+          python - <<'EOF'
+          import os
+          import re
+          import time
+          from playwright.sync_api import Error, sync_playwright
+
+          APP_URL = os.environ["APP_URL"]
+          WAKE_PATTERN = re.compile(r"get this app back up|wake", re.I)
+
+
+          def find_visible_wake_button(page):
+              for frame in page.frames:
+                  try:
+                      button = frame.get_by_role("button", name=WAKE_PATTERN).first
+                      if button.is_visible():
+                          return button
+                  except Error:
+                      continue
+              return None
+
+
+          def wait_for_st_app(page, timeout_ms: int = 90000) -> None:
+              deadline = time.monotonic() + (timeout_ms / 1000.0)
+              while time.monotonic() < deadline:
+                  for frame in page.frames:
+                      try:
+                          if frame.locator('[data-testid="stApp"]').first.is_visible():
+                              return
+                      except Error:
+                          continue
+                  page.wait_for_timeout(500)
+              raise TimeoutError(
+                  f'Timed out after {timeout_ms}ms waiting for [data-testid="stApp"]'
+              )
+
+
+          def main() -> None:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch(headless=True)
+                  context = None
+                  try:
+                      context = browser.new_context(
+                          viewport={"width": 1280, "height": 800}
+                      )
+                      page = context.new_page()
+
+                      print(f"Opening {APP_URL}...")
+                      page.goto(APP_URL, wait_until="domcontentloaded", timeout=60000)
+                      page.wait_for_timeout(8000)
+
+                      wake_button = find_visible_wake_button(page)
+                      if wake_button is not None:
+                          print("Wake-up button detected; clicking to wake app...")
+                          wake_button.click()
+                          wait_for_st_app(page, timeout_ms=90000)
+                          print("Streamlit app loaded ([data-testid='stApp'] visible).")
+                      else:
+                          print("No wake-up button visible; app appears active.")
+
+                      # Keep the live WebSocket session active before closing.
+                      page.wait_for_timeout(10000)
+                      print(f"Final page title: {page.title()}")
+                  finally:
+                      if context is not None:
+                          context.close()
+                      browser.close()
+
+
+          if __name__ == "__main__":
+              main()
+          EOF
