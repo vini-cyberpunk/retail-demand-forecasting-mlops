@@ -1,5 +1,10 @@
 # Retail Demand Forecasting & MLOps Engine
 
+[![CI](https://github.com/vini-cyberpunk/retail-demand-forecasting-mlops/actions/workflows/ci.yml/badge.svg)](https://github.com/vini-cyberpunk/retail-demand-forecasting-mlops/actions/workflows/ci.yml)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://retail-demand-forecasting-mlops.streamlit.app/)
+
+**[Try the Live Dashboard](https://retail-demand-forecasting-mlops.streamlit.app/)**
+
 Leakage-aware, CPU-friendly 16-day demand forecasts for the Kaggle
 Corporación Favorita Store Sales dataset. The repository includes data checks,
 chronological baselines and LightGBM quantiles, inventory-aware promotion,

@@ -20,7 +20,7 @@ jobs:
 
       - name: Wake Streamlit app
         env:
-          APP_URL: https://retail-demand-forecasting-mlops-ec9yxilo25z9uzds9duwgl.streamlit.app
+          APP_URL: https://retail-demand-forecasting-mlops.streamlit.app
         run: |
           python - <<'EOF'
           import os
