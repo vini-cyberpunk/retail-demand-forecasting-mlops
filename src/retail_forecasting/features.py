@@ -190,8 +190,13 @@ def load_favorita_dataset(data_dir: Path = Path("data/raw")) -> ForecastDataset:
     store_cities = series["city"].to_numpy()
     store_states = series["state"].to_numpy()
     locale_flag = {"National": 0, "Regional": 1, "Local": 2}
+    holiday_types = {"Holiday", "Additional", "Transfer", "Bridge"}
     for event in holidays.itertuples(index=False):
-        if bool(event.transferred) or event.locale not in locale_flag:
+        if (
+            bool(event.transferred)
+            or event.locale not in locale_flag
+            or event.type not in holiday_types
+        ):
             continue
         event_date_idx = dates.get_indexer([event.date])[0]
         if event_date_idx < 0:
@@ -260,7 +265,7 @@ def build_feature_window(
             [
                 dataset.sales[
                     :,
-                    origin_index - ((target - origin_index - 1) % 7),
+                    origin_index - ((origin_index - target) % 7),
                 ]
                 for target in targets
             ],

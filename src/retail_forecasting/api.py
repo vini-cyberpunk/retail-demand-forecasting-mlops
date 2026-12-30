@@ -28,24 +28,24 @@ class ForecastFeatures(BaseModel):
     cluster: str = Field(min_length=1)
     horizon: int = Field(ge=1, le=16)
     onpromotion: int = Field(ge=0)
-    origin_sales: float = Field(ge=0)
-    origin_lag_7: float = Field(ge=0)
-    origin_lag_14: float = Field(ge=0)
-    origin_lag_28: float = Field(ge=0)
-    origin_lag_364: float = Field(ge=0)
-    rolling_mean_7: float = Field(ge=0)
-    rolling_mean_28: float = Field(ge=0)
-    rolling_mean_56: float = Field(ge=0)
-    transactions_origin: float = Field(ge=0)
-    transactions_lag_7: float = Field(ge=0)
-    transactions_mean_7: float = Field(ge=0)
-    oil_last: float = Field(ge=0)
+    origin_sales: float = Field(ge=0, allow_inf_nan=False)
+    origin_lag_7: float = Field(ge=0, allow_inf_nan=False)
+    origin_lag_14: float = Field(ge=0, allow_inf_nan=False)
+    origin_lag_28: float = Field(ge=0, allow_inf_nan=False)
+    origin_lag_364: float = Field(ge=0, allow_inf_nan=False)
+    rolling_mean_7: float = Field(ge=0, allow_inf_nan=False)
+    rolling_mean_28: float = Field(ge=0, allow_inf_nan=False)
+    rolling_mean_56: float = Field(ge=0, allow_inf_nan=False)
+    transactions_origin: float = Field(ge=0, allow_inf_nan=False)
+    transactions_lag_7: float = Field(ge=0, allow_inf_nan=False)
+    transactions_mean_7: float = Field(ge=0, allow_inf_nan=False)
+    oil_last: float = Field(ge=0, allow_inf_nan=False)
     oil_age_days: int = Field(ge=0)
     day_of_week: int = Field(ge=0, le=6)
     month: int = Field(ge=1, le=12)
     day_of_month: int = Field(ge=1, le=31)
-    day_of_year_sin: float = Field(ge=-1, le=1)
-    day_of_year_cos: float = Field(ge=-1, le=1)
+    day_of_year_sin: float = Field(ge=-1, le=1, allow_inf_nan=False)
+    day_of_year_cos: float = Field(ge=-1, le=1, allow_inf_nan=False)
     is_weekend: int = Field(ge=0, le=1)
     is_payday: int = Field(ge=0, le=1)
     days_after_earthquake: int = Field(ge=0)
@@ -57,6 +57,15 @@ class ForecastFeatures(BaseModel):
     def target_must_match_horizon(self) -> ForecastFeatures:
         if (self.target_date - self.origin_date).days != self.horizon:
             raise ValueError("target_date must be horizon days after origin_date.")
+        if self.day_of_week != self.target_date.weekday():
+            raise ValueError("day_of_week must match target_date.weekday().")
+        if self.month != self.target_date.month:
+            raise ValueError("month must match target_date.month.")
+        if self.day_of_month != self.target_date.day:
+            raise ValueError("day_of_month must match target_date.day.")
+        expected_weekend = int(self.target_date.weekday() >= 5)
+        if self.is_weekend != expected_weekend:
+            raise ValueError("is_weekend must match target_date.")
         return self
 
 

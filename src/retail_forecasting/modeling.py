@@ -25,7 +25,7 @@ from retail_forecasting.features import (
 )
 from retail_forecasting.metrics import inventory_cost, pinball_loss, point_metrics
 
-ROLLING_ORIGIN_DATES = ("2017-06-29", "2017-07-15", "2017-07-30")
+ROLLING_ORIGIN_DATES = ("2017-06-28", "2017-07-14", "2017-07-30")
 STOCKOUT_COST = 9.0
 OVERSTOCK_COST = 1.0
 LOG_NUMERIC_FEATURES = (

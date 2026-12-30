@@ -60,6 +60,13 @@ def test_features_are_invariant_to_future_target_perturbations() -> None:
     assert_frame_equal(before[list(MODEL_FEATURES)], after[list(MODEL_FEATURES)])
     assert before["origin_sales"].eq(origin).all()
     assert before["origin_lag_7"].eq(origin - 7).all()
+    # seasonal_naive must match the most recent same weekday at or before origin
+    for horizon in range(1, 17):
+        target_idx = origin + horizon
+        sn_val = float(before.loc[before["horizon"] == horizon, "seasonal_naive"].iloc[0])
+        assert sn_val <= origin
+        assert (target_idx - int(sn_val)) % 7 == 0
+        assert (target_idx - int(sn_val)) in (7, 14, 21)
 
 
 def test_training_examples_never_cross_cutoff_or_label_closed_days() -> None:

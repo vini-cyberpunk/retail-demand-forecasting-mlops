@@ -1,8 +1,6 @@
 {
   "status": "alert",
   "alert_features": [
-    "oil_last",
-    "oil_age_days",
     "onpromotion",
     "origin_lag_364",
     "transactions_mean_7",
@@ -12,7 +10,7 @@
     "origin_lag_14",
     "rolling_mean_28"
   ],
-  "alert_feature_count": 10,
+  "alert_feature_count": 8,
   "retrain_recommended": true,
   "psi_alert_threshold": 0.2,
   "ks_alert_threshold": 0.1,
@@ -25,5 +23,22 @@
   "current_start_date": "2017-08-16",
   "current_end_date": "2017-08-31",
   "report_path": "reports/drift_report.csv",
-  "reference_method": "pooled same-season 16-day windows; deterministic calendar features excluded"
+  "window_scalars_excluded_from_row_psi": {
+    "oil_age_days": {
+      "reference_values": [
+        0.0,
+        1.0
+      ],
+      "current_value": 0.0
+    },
+    "oil_last": {
+      "reference_values": [
+        42.45000076293945,
+        45.720001220703125,
+        97.30000305175781
+      ],
+      "current_value": 47.56999969482422
+    }
+  },
+  "reference_method": "pooled same-season 16-day windows; deterministic calendar and window-scalar features excluded"
 }

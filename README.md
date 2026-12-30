@@ -24,34 +24,31 @@ profile records 28-day sales totals of 21.31M before and 24.66M after the 2016
 earthquake; this is descriptive context, not a causal estimate. Days since the
 event is available as a time-varying feature.
 
-Three 16-day rolling-origin evaluations use origins 2017-06-29, 2017-07-15,
-and 2017-07-30. On the pooled 85,536 forecast rows:
+Three disjoint 16-day rolling-origin evaluations use origins `2017-06-28`,
+`2017-07-14`, and `2017-07-30` (48 unique target dates, zero overlap). On the
+pooled 85,536 forecast rows:
 
 | Model / decision | WAPE | RMSLE | MAE | 9:1 inventory cost |
 |---|---:|---:|---:|---:|
-| Seasonal Naive | 0.2918 | 0.6308 | 140.32 | 65.23M |
-| Ridge with fold-fitted log/scale preprocessing | 0.2195 | 0.4661 | 105.56 | 34.50M |
-| LightGBM P50 | 0.1800 | 0.4230 | 86.56 | 47.20M |
-| LightGBM P90 order policy | — | — | — | **18.12M** |
+| Seasonal Naive (fixed weekly lag) | **0.1692** | 0.5539 | **80.88** | 39.74M |
+| Ridge with fold-fitted log/scale preprocessing | 0.2143 | 0.4631 | 102.42 | 34.62M |
+| LightGBM P50 | 0.1785 | **0.4210** | 85.32 | 45.76M |
+| LightGBM P90 order policy | — | — | — | **17.89M** |
 
 Inventory costs are modeled cost units, not currency, using stockout cost 9
-and overstock cost 1. The P50 model
-improves point accuracy but is not the best inventory decision at that cost
-ratio; the P90 policy lowers the pooled validation cost by 47.5% versus the
-Ridge point-forecast policy. Promotion required the candidate to beat the best
-baseline on P50 WAPE, P50 RMSLE, and P90 inventory cost. All three gates passed.
+and overstock cost 1. The P90 order policy lowers pooled validation cost by
+**55.0%** versus Seasonal Naive (`39.74M`) and **48.3%** versus Ridge
+(`34.62M`). LightGBM-P50 also cuts RMSLE by **24.0%** versus Seasonal Naive
+(`0.4210` vs `0.5539`). However, after fixing the weekday `seasonal_naive` lag
+formula and making the rolling folds disjoint, **the promotion gate rightly
+returned `not_promoted`**: LightGBM-P50's pooled WAPE (`0.1785`) trails true
+weekly Seasonal Naive (`0.1692`), failing the `p50_wape_beats_best_baseline`
+criterion while passing `p50_rmsle` and `p90_inventory_cost`.
 
-Pooled quantile pinball losses are 32.46 (P10), 43.28 (P50), and 21.19 (P90).
-These are quantile losses, not a claim that intervals are calibrated. Slice
-analysis reveals an important limit: P50 WAPE is 0.175 for high-volume families
-and 0.793 for intermittent families. Use the saved reports to inspect promo
-and non-promo performance as well as fold-level variation.
-
-The final model produces P10/P50/P90 forecasts for the Kaggle test horizon.
-Test labels are not provided, so no test accuracy is reported. The exported
-Kaggle submission uses P50 and contains 28,512 rows. Quantile outputs are
-monotonically corrected when independent quantile models cross (381 validation
-rows and 154 final test rows adjusted).
+Pooled quantile pinball losses are `32.26` (P10), `42.66` (P50), and `20.91`
+(P90). These are quantile losses, not a claim that intervals are calibrated.
+Quantile outputs are monotonically corrected when independent quantile models
+cross (`355` validation rows adjusted).
 
 ### Results and diagnostics
 
@@ -66,11 +63,12 @@ rows and 154 final test rows adjusted).
 
 ![Mean absolute TreeSHAP feature importance for 1,000 real known test-horizon feature rows](reports/shap_feature_importance.png)
 
-The drift monitor flags 10 numerical features against pooled same-season
-16-day reference windows from 2014-2016 and recommends retraining. This is a
-feature-distribution alert, not evidence of degraded forecast accuracy: test
-labels are unavailable. SHAP importances describe model attribution, not
-causal effects.
+The drift monitor flags 8 numerical features against pooled same-season
+16-day reference windows from 2014-2016 (window-constant scalars `oil_last`
+and `oil_age_days` are excluded from row-level PSI/KS and logged separately)
+and recommends retraining. This is a feature-distribution alert, not evidence
+of degraded forecast accuracy: test labels are unavailable. SHAP importances
+describe model attribution, not causal effects.
 
 ## Architecture and safeguards
 

@@ -31,6 +31,10 @@ KNOWN_CALENDAR_FEATURES = {
     "is_payday",
     "days_after_earthquake",
 }
+WINDOW_SCALAR_FEATURES = {
+    "oil_last",
+    "oil_age_days",
+}
 
 
 def _psi(reference: np.ndarray, current: np.ndarray, bins: int = 10) -> float:
@@ -115,7 +119,10 @@ def monitor_favorita_drift(
     reference_years: list[int] = []
     first_reference_year = max(dataset.dates[0].year + 1, current_start.year - 3)
     for year in range(first_reference_year, current_start.year):
-        start = pd.Timestamp(year, current_start.month, current_start.day)
+        try:
+            start = pd.Timestamp(year, current_start.month, current_start.day)
+        except ValueError:
+            start = pd.Timestamp(year, current_start.month, 28)
         origin_index = dataset.dates.get_loc(start - pd.Timedelta(days=1))
         target_indices = np.arange(
             origin_index + 1,
@@ -131,12 +138,22 @@ def monitor_favorita_drift(
     reference = pd.concat(reference_windows, ignore_index=True)
     current = build_feature_window(dataset, last_observed_index, current_targets)
     drift_features = [
-        feature for feature in NUMERIC_FEATURES if feature not in KNOWN_CALENDAR_FEATURES
+        feature
+        for feature in NUMERIC_FEATURES
+        if feature not in KNOWN_CALENDAR_FEATURES and feature not in WINDOW_SCALAR_FEATURES
     ]
     report, summary = feature_drift_report(
         reference[drift_features],
         current[drift_features],
     )
+    window_scalars = {
+        col: {
+            "reference_values": sorted({float(v) for v in reference[col].unique()}),
+            "current_value": float(current[col].iloc[0]),
+        }
+        for col in sorted(WINDOW_SCALAR_FEATURES)
+        if col in reference.columns and col in current.columns
+    }
 
     output_dir.mkdir(parents=True, exist_ok=True)
     report_path = output_dir / "drift_report.csv"
@@ -148,8 +165,10 @@ def monitor_favorita_drift(
             "current_start_date": str(dataset.dates[current_targets[0]].date()),
             "current_end_date": str(dataset.dates[current_targets[-1]].date()),
             "report_path": str(report_path),
+            "window_scalars_excluded_from_row_psi": window_scalars,
             "reference_method": (
-                "pooled same-season 16-day windows; deterministic calendar features excluded"
+                "pooled same-season 16-day windows; "
+                "deterministic calendar and window-scalar features excluded"
             ),
         }
     )
